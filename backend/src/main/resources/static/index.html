@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Khir Bladna — Service Web RESTful</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #F8F5EF;
+      color: #292B27;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      max-width: 640px;
+      width: 100%;
+      background: #FCFBF8;
+      border: 1px solid rgba(41, 43, 39, 0.14);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: 0 14px 36px rgba(41, 43, 39, 0.08);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #B96F4D;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      color: #344B38;
+      font-size: 28px;
+    }
+    p {
+      color: #5F625A;
+      line-height: 1.6;
+      margin: 0 0 24px;
+    }
+    .links {
+      display: grid;
+      gap: 12px;
+    }
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(52, 75, 56, 0.22);
+      color: #344B38;
+      background: #F1E9DC;
+      transition: background 0.2s ease;
+    }
+    a.primary {
+      background: #344B38;
+      color: #F8F5EF;
+      border-color: #344B38;
+    }
+    a:hover {
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">Service Web RESTful • Spring Boot</span>
+    <h1>API KHIR BLADNA</h1>
+    <p>
+      Le serveur backend est actif sur le port <strong>8080</strong>. Utilisez les accès ci-dessous
+      pour ouvrir l'interface web React, explorer Swagger UI ou consulter les produits JSON.
+    </p>
+    <div class="links">
+      <a class="primary" href="http://localhost:5173/">
+        <span>Ouvrir le site web KHIR BLADNA (Frontend React)</span>
+        <span>:5173 →</span>
+      </a>
+      <a href="/swagger-ui/index.html">
+        <span>Documentation interactive Swagger UI</span>
+        <span>/swagger-ui/index.html →</span>
+      </a>
+      <a href="/api/produits">
+        <span>Endpoint Catalogue JSON (GET)</span>
+        <span>/api/produits →</span>
+      </a>
+      <a href="/v3/api-docs">
+        <span>Spécification OpenAPI 3 (JSON)</span>
+        <span>/v3/api-docs →</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
