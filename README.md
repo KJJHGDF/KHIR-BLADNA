@@ -85,7 +85,10 @@ Le backend utilise **Spring Security (HTTP Basic Authentication)** en mode state
 ### Comptes de test & Inscription
 | Rôle | Identifiant | Mot de passe | Périmètre |
 | :--- | :--- | :--- | :--- |
-| Producteur | `producteur` | `khirbladna2026` | Gère uniquement **ses** propres produits |
+| Producteur (Kébili / Sud) | `producteur` | `khirbladna2026` | Gère uniquement **ses** propres produits |
+| Producteur (Oasis de Gabès) | `oasis_gabes` | `gabes2026` | Gère uniquement **ses** propres produits |
+| Producteur (Artisanat du Sud) | `artisan_sud` | `artisan2026` | Gère uniquement **ses** propres produits |
+| Producteur (Cap Bon & Montagne) | `terroir_nord` | `terroir2026` | Gère uniquement **ses** propres produits |
 | Administrateur | `admin` | `admin2026` | Supervise **toutes** les annonces et la liste des comptes inscrits |
 
 Un nouveau producteur peut également créer son propre compte directement depuis `/inscription` (ou l'onglet **Créer un compte** sur `/connexion`), qui appelle `POST /api/auth/register`.

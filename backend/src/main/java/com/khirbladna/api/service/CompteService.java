@@ -32,9 +32,30 @@ public class CompteService {
     public void initialiserProfils() {
         profils.put("producteur", new CompteProducteur(
                 "producteur",
-                "Coopérative Pilote Khir Bladna",
+                "Coopérative Oasis El Jemna",
+                "Kébili",
+                "+216 75 490 120",
+                List.of("ROLE_PRODUCTEUR")
+        ));
+        profils.put("oasis_gabes", new CompteProducteur(
+                "oasis_gabes",
+                "Association Femmes de Chenini",
                 "Gabès",
-                "+216 75 240 315",
+                "+216 75 278 440",
+                List.of("ROLE_PRODUCTEUR")
+        ));
+        profils.put("artisan_sud", new CompteProducteur(
+                "artisan_sud",
+                "Atelier Ksar Ouled Soltane",
+                "Tataouine",
+                "+216 75 861 904",
+                List.of("ROLE_PRODUCTEUR")
+        ));
+        profils.put("terroir_nord", new CompteProducteur(
+                "terroir_nord",
+                "Domaine Cap Bon & Montagne",
+                "Nabeul",
+                "+216 72 285 410",
                 List.of("ROLE_PRODUCTEUR")
         ));
         profils.put("admin", new CompteProducteur(

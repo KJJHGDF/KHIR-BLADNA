@@ -115,13 +115,31 @@ public class SecurityConfig {
                 .roles("PRODUCTEUR")
                 .build();
 
+        UserDetails oasisGabes = User.builder()
+                .username("oasis_gabes")
+                .password(passwordEncoder.encode("gabes2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
+        UserDetails artisanSud = User.builder()
+                .username("artisan_sud")
+                .password(passwordEncoder.encode("artisan2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
+        UserDetails terroirNord = User.builder()
+                .username("terroir_nord")
+                .password(passwordEncoder.encode("terroir2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
         UserDetails admin = User.builder()
                 .username("admin")
                 .password(passwordEncoder.encode("admin2026"))
                 .roles("ADMIN")
                 .build();
 
-        return new InMemoryUserDetailsManager(producteur, admin);
+        return new InMemoryUserDetailsManager(producteur, oasisGabes, artisanSud, terroirNord, admin);
     }
 
     @Bean

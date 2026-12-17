@@ -80,21 +80,27 @@ export const HomePage: React.FC = () => {
   const produitsSelectionnes = produits.filter((p) => p.statut === 'PUBLIE').slice(0, 6);
 
   const producteursUniques = Array.from(
-    new Map(
-      produits.map((p) => [
-        `${p.nomProducteur}-${p.region}`,
-        {
+    produits.reduce((map, p) => {
+      const key = `${p.nomProducteur}-${p.region}`;
+      const existing = map.get(key);
+      if (existing) {
+        existing.nbArticles += 1;
+      } else {
+        map.set(key, {
           nom: p.nomProducteur,
           region: p.region,
           contact: p.contactProducteur,
           premierProduitId: p.id,
           specialite: p.nom,
-        },
-      ])
-    ).values()
-  ).slice(0, 3);
+          nbArticles: 1,
+        });
+      }
+      return map;
+    }, new Map<string, { nom: string; region: string; contact: string; premierProduitId: number; specialite: string; nbArticles: number }>()).values()
+  ).slice(0, 6);
 
   const nombreRegions = new Set(produits.map((p) => p.region)).size;
+  const nombreProducteurs = new Set(produits.map((p) => p.nomProducteur)).size;
 
   return (
     <>
@@ -130,15 +136,15 @@ export const HomePage: React.FC = () => {
             <div className="hero-metrics">
               <div>
                 <div className="hero-metric-val">{loading ? '—' : produits.length}</div>
-                <div className="hero-metric-label">Produits référencés</div>
+                <div className="hero-metric-label">Articles du terroir</div>
+              </div>
+              <div>
+                <div className="hero-metric-val">{loading ? '—' : nombreProducteurs}</div>
+                <div className="hero-metric-label">Producteurs &amp; artisans</div>
               </div>
               <div>
                 <div className="hero-metric-val">{loading ? '—' : nombreRegions}</div>
                 <div className="hero-metric-label">Gouvernorats représentés</div>
-              </div>
-              <div>
-                <div className="hero-metric-val">100%</div>
-                <div className="hero-metric-label">Circuit direct producteur</div>
               </div>
             </div>
           </div>
@@ -267,7 +273,7 @@ export const HomePage: React.FC = () => {
                   <h3>{prod.nom}</h3>
                   <div className="product-card-region">
                     <MapPin size={14} />
-                    {prod.region}
+                    {prod.region} · {prod.nbArticles} {prod.nbArticles > 1 ? 'articles' : 'article'}
                   </div>
                   <p className="section-subtitle" style={{ fontSize: '0.88rem', marginTop: 0 }}>
                     Spécialité mise en avant : {prod.specialite}

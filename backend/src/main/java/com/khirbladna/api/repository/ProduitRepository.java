@@ -66,7 +66,8 @@ public class ProduitRepository {
                 "Association Femmes de Chenini",
                 "+216 75 278 440",
                 "/images/henne-gabes.png",
-                StatutProduit.PUBLIE
+                StatutProduit.PUBLIE,
+                "oasis_gabes"
         ));
 
         creerAvecId(new ProduitLocal(
@@ -81,7 +82,8 @@ public class ProduitRepository {
                 "Atelier Ksar Ouled Soltane",
                 "+216 75 861 904",
                 "/images/margoum-tataouine.png",
-                StatutProduit.PUBLIE
+                StatutProduit.PUBLIE,
+                "artisan_sud"
         ));
 
         creerAvecId(new ProduitLocal(
@@ -96,7 +98,8 @@ public class ProduitRepository {
                 "Maître Potier Ali Ben Salem",
                 "+216 75 654 218",
                 "/images/poterie-guellala.png",
-                StatutProduit.PUBLIE
+                StatutProduit.PUBLIE,
+                "artisan_sud"
         ));
 
         creerAvecId(new ProduitLocal(
@@ -111,7 +114,8 @@ public class ProduitRepository {
                 "Palmeraie Dar El Jérid",
                 "+216 76 452 780",
                 "/images/rob-dattes-tozeur.png",
-                StatutProduit.PUBLIE
+                StatutProduit.PUBLIE,
+                "producteur"
         ));
 
         creerAvecId(new ProduitLocal(
@@ -126,7 +130,8 @@ public class ProduitRepository {
                 "Moulin El Oued",
                 "+216 76 218 530",
                 "/images/bsissa-sud.png",
-                StatutProduit.PUBLIE
+                StatutProduit.PUBLIE,
+                "producteur"
         ));
 
         creerAvecId(new ProduitLocal(
@@ -141,7 +146,136 @@ public class ProduitRepository {
                 "Huilerie El Oasis Zarat",
                 "+216 75 291 008",
                 "/images/huile-zarat.png",
-                StatutProduit.INDISPONIBLE
+                StatutProduit.INDISPONIBLE,
+                "oasis_gabes"
+        ));
+
+        creerAvecId(new ProduitLocal(
+                null,
+                "Grenades Rouges de l'Oasis de Gabès",
+                "Grenades juteuses et sucrées cultivées sous les palmiers de Chenini et Kettana. Récolte fraîche triée à la main, riches en antioxydants.",
+                CategorieProduit.AUTRE,
+                new BigDecimal("7.50"),
+                "kg",
+                75,
+                "Gabès",
+                "Verger El Chatt Oasis",
+                "+216 75 234 890",
+                "/images/grenades-gabes.png",
+                StatutProduit.PUBLIE,
+                "oasis_gabes"
+        ));
+
+        creerAvecId(new ProduitLocal(
+                null,
+                "Dattes Deglet Nour Branchées de Douz",
+                "Régimes entiers de Deglet Nour dorées sélectionnés aux portes du désert à Douz. Texture fondante et conservation naturelle optimale.",
+                CategorieProduit.DATTES,
+                new BigDecimal("21.00"),
+                "coffret 2kg",
+                40,
+                "Kébili",
+                "Domaine Sabria Palmiers",
+                "+216 75 470 612",
+                "/images/deglet-nour.png",
+                StatutProduit.PUBLIE,
+                "producteur"
+        ));
+
+        creerAvecId(new ProduitLocal(
+                null,
+                "Miel de Romarin Sauvage de Zaghouan",
+                "Miel monofloral récolté au pied du Djebel Zaghouan. Extraction à froid non chauffée pour préserver ses arômes boisés et ses bienfaits.",
+                CategorieProduit.AUTRE,
+                new BigDecimal("48.00"),
+                "pot 500g",
+                18,
+                "Zaghouan",
+                "Rucher Djebel El Ain",
+                "+216 72 675 309",
+                "/images/miel-romarin.png",
+                StatutProduit.PUBLIE,
+                "terroir_nord"
+        ));
+
+        creerAvecId(new ProduitLocal(
+                null,
+                "Harissa Traditionnelle du Cap Bon",
+                "Piments rouges séchés au soleil de Nabeul, pilés avec de l'ail frais, du carvi et de la coriandre puis nappés d'huile d'olive vierge.",
+                CategorieProduit.AUTRE,
+                new BigDecimal("12.00"),
+                "pot 350g",
+                52,
+                "Nabeul",
+                "Atelier Dar El Felfel",
+                "+216 72 285 410",
+                "/images/harissa-nabeul.png",
+                StatutProduit.PUBLIE,
+                "terroir_nord"
+        ));
+
+        creerAvecId(new ProduitLocal(
+                null,
+                "Eau de Fleur d'Oranger de Nabeul (Zhar)",
+                "Distillation artisanale à l'alambic en cuivre de fleurs de bigaradier cueillies à l'aube dans les vergers de Nabeul. Arôme pur et délicat.",
+                CategorieProduit.AUTRE,
+                new BigDecimal("19.50"),
+                "flacon 500ml",
+                34,
+                "Nabeul",
+                "Distillerie El Mansoura",
+                "+216 72 224 198",
+                "/images/eau-fleur-oranger.png",
+                StatutProduit.PUBLIE,
+                "terroir_nord"
+        ));
+
+        creerAvecId(new ProduitLocal(
+                null,
+                "Huile d'Olive Chemlali de Sfax",
+                "Huile d'olive douce et équilibrée issue des oliveraies historiques de Sfax. Idéale pour la cuisine méditerranéenne quotidienne et les assaisonnements.",
+                CategorieProduit.HUILE_OLIVE,
+                new BigDecimal("28.50"),
+                "litre",
+                65,
+                "Sfax",
+                "Huilerie Domaine El Hencha",
+                "+216 74 830 220",
+                "/images/huile-sfax.png",
+                StatutProduit.PUBLIE,
+                "producteur"
+        ));
+
+        creerAvecId(new ProduitLocal(
+                null,
+                "Tapis Traditionnel Noué Main de Kairouan",
+                "Pièce artisanale nouée main en pure laine peignée selon le motif ancestral Alloucha aux tons naturels crème, sable et terracotta.",
+                CategorieProduit.ARTISANAT,
+                new BigDecimal("420.00"),
+                "pièce",
+                4,
+                "Kairouan",
+                "Coopérative Tisseuses de Kairouan",
+                "+216 77 231 540",
+                "/images/tapis-kairouan.png",
+                StatutProduit.PUBLIE,
+                "artisan_sud"
+        ));
+
+        creerAvecId(new ProduitLocal(
+                null,
+                "Confiture & Pâte de Dattes de Nefta",
+                "Préparation onctueuse 100 % fruits de la corbeille de Nefta sans sucre raffiné ajouté. Lot saisonnier momentanément épuisé.",
+                CategorieProduit.DATTES,
+                new BigDecimal("15.50"),
+                "pot 400g",
+                0,
+                "Tozeur",
+                "Atelier Femmes de Nefta",
+                "+216 76 430 118",
+                "/images/rob-dattes-tozeur.png",
+                StatutProduit.INDISPONIBLE,
+                "producteur"
         ));
     }
 
