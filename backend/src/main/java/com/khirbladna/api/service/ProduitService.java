@@ -2,12 +2,14 @@ package com.khirbladna.api.service;
 
 import com.khirbladna.api.exception.ResourceNotFoundException;
 import com.khirbladna.api.model.CategorieProduit;
+import com.khirbladna.api.model.CompteProducteur;
 import com.khirbladna.api.model.ProduitLocal;
 import com.khirbladna.api.model.StatutProduit;
 import com.khirbladna.api.repository.ProduitRepository;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
+import java.text.Normalizer;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,9 +18,11 @@ import java.util.stream.Collectors;
 public class ProduitService {
 
     private final ProduitRepository produitRepository;
+    private final CompteService compteService;
 
-    public ProduitService(ProduitRepository produitRepository) {
+    public ProduitService(ProduitRepository produitRepository, CompteService compteService) {
         this.produitRepository = produitRepository;
+        this.compteService = compteService;
     }
 
     public List<ProduitLocal> listerTous() {
@@ -40,8 +44,11 @@ public class ProduitService {
     }
 
     public ProduitLocal creer(ProduitLocal produit, String proprietaire) {
+        String compte = proprietaire != null ? proprietaire : "producteur";
+        verifierCoherenceRegionProducteur(compte, produit.getRegion(), false);
+
         produit.setId(null);
-        produit.setProprietaire(proprietaire != null ? proprietaire : "producteur");
+        produit.setProprietaire(compte);
         if (produit.getStatut() == null) {
             produit.setStatut(StatutProduit.PUBLIE);
         }
@@ -51,6 +58,7 @@ public class ProduitService {
     public ProduitLocal modifier(Long id, ProduitLocal donnees, String utilisateur, boolean estAdmin) {
         ProduitLocal existant = consulterParId(id);
         verifierDroits(existant, utilisateur, estAdmin);
+        verifierCoherenceRegionProducteur(utilisateur, donnees.getRegion(), estAdmin);
 
         existant.setNom(donnees.getNom());
         existant.setDescription(donnees.getDescription());
@@ -81,6 +89,33 @@ public class ProduitService {
                     "Vous ne pouvez modifier ou supprimer que vos propres produits."
             );
         }
+    }
+
+    private void verifierCoherenceRegionProducteur(String username, String regionProduit, boolean estAdmin) {
+        if (estAdmin) {
+            return;
+        }
+        CompteProducteur profil = compteService.trouverProfilParUsername(username);
+        if (profil != null && profil.getRegion() != null && !profil.getRegion().isBlank()) {
+            String regionCompteNorm = normaliser(profil.getRegion());
+            String regionProduitNorm = normaliser(regionProduit);
+            if (!regionCompteNorm.equals(regionProduitNorm)) {
+                throw new IllegalArgumentException(
+                        "Un producteur rattaché à « " + profil.getRegion()
+                                + " » ne peut publier ou modifier des produits que pour cette même région."
+                );
+            }
+        }
+    }
+
+    private String normaliser(String texte) {
+        if (texte == null) {
+            return "";
+        }
+        return Normalizer.normalize(texte, Normalizer.Form.NFD)
+                .replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
+                .trim()
+                .toLowerCase();
     }
 
     public List<ProduitLocal> rechercherParNom(String nom) {

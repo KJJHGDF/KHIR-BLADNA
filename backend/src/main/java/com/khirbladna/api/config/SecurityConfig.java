@@ -115,21 +115,57 @@ public class SecurityConfig {
                 .roles("PRODUCTEUR")
                 .build();
 
-        UserDetails oasisGabes = User.builder()
-                .username("oasis_gabes")
-                .password(passwordEncoder.encode("gabes2026"))
+        UserDetails oasisKebili = User.builder()
+                .username("oasis_kebili")
+                .password(passwordEncoder.encode("kebili2026"))
                 .roles("PRODUCTEUR")
                 .build();
 
-        UserDetails artisanSud = User.builder()
-                .username("artisan_sud")
-                .password(passwordEncoder.encode("artisan2026"))
+        UserDetails palmeraieTozeur = User.builder()
+                .username("palmeraie_tozeur")
+                .password(passwordEncoder.encode("tozeur2026"))
                 .roles("PRODUCTEUR")
                 .build();
 
-        UserDetails terroirNord = User.builder()
-                .username("terroir_nord")
-                .password(passwordEncoder.encode("terroir2026"))
+        UserDetails artisanTataouine = User.builder()
+                .username("artisan_tataouine")
+                .password(passwordEncoder.encode("tataouine2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
+        UserDetails poterieDjerba = User.builder()
+                .username("poterie_djerba")
+                .password(passwordEncoder.encode("djerba2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
+        UserDetails moulinGafsa = User.builder()
+                .username("moulin_gafsa")
+                .password(passwordEncoder.encode("gafsa2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
+        UserDetails terroirNabeul = User.builder()
+                .username("terroir_nabeul")
+                .password(passwordEncoder.encode("nabeul2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
+        UserDetails rucherZaghouan = User.builder()
+                .username("rucher_zaghouan")
+                .password(passwordEncoder.encode("zaghouan2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
+        UserDetails huilerieSfax = User.builder()
+                .username("huilerie_sfax")
+                .password(passwordEncoder.encode("sfax2026"))
+                .roles("PRODUCTEUR")
+                .build();
+
+        UserDetails tissageKairouan = User.builder()
+                .username("tissage_kairouan")
+                .password(passwordEncoder.encode("kairouan2026"))
                 .roles("PRODUCTEUR")
                 .build();
 
@@ -139,7 +175,11 @@ public class SecurityConfig {
                 .roles("ADMIN")
                 .build();
 
-        return new InMemoryUserDetailsManager(producteur, oasisGabes, artisanSud, terroirNord, admin);
+        return new InMemoryUserDetailsManager(
+                producteur, oasisKebili, palmeraieTozeur, artisanTataouine,
+                poterieDjerba, moulinGafsa, terroirNabeul, rucherZaghouan,
+                huilerieSfax, tissageKairouan, admin
+        );
     }
 
     @Bean

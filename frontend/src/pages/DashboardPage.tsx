@@ -826,11 +826,14 @@ export const DashboardPage: React.FC = () => {
 
                   <div className="form-grid-3">
                     <div className="field">
-                      <label htmlFor="prod-region">Région d’origine *</label>
+                      <label htmlFor="prod-region">
+                        Région d’origine * {!isAdmin && session.region ? `(${session.region})` : ''}
+                      </label>
                       <select
                         id="prod-region"
                         className="select"
-                        value={form.region}
+                        disabled={!isAdmin && Boolean(session.region)}
+                        value={!isAdmin && session.region ? session.region : form.region}
                         onChange={(e) => setForm({ ...form, region: e.target.value })}
                       >
                         {!REGIONS_SUGGEREES.includes(form.region) && form.region && (
@@ -842,6 +845,11 @@ export const DashboardPage: React.FC = () => {
                           </option>
                         ))}
                       </select>
+                      {!isAdmin && session.region && (
+                        <small style={{ color: 'var(--muted)', fontSize: '0.76rem' }}>
+                          Chaque producteur publie uniquement dans sa région ({session.region}).
+                        </small>
+                      )}
                     </div>
 
                     <div className="field">

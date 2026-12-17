@@ -209,6 +209,26 @@ class ProduitControllerIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code", is("REQUETE_MAL_FORMEE")));
 
+        // Le producteur de Gabès ne peut pas publier un produit dans une autre région (ex. Kairouan) -> 400
+        String mauvaiseRegion = """
+                {
+                  "nom": "Tapis Test",
+                  "categorie": "ARTISANAT",
+                  "prix": 150.0,
+                  "unite": "pièce",
+                  "quantiteDisponible": 3,
+                  "region": "Kairouan",
+                  "nomProducteur": "Coopérative Oasis de Gabès",
+                  "contactProducteur": "+216 75 240 315"
+                }
+                """;
+        mockMvc.perform(post("/api/produits")
+                        .header(HttpHeaders.AUTHORIZATION, auth)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(mauvaiseRegion))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code", is("PARAMETRE_INVALIDE")));
+
         // PUT et DELETE sur identifiant inexistant -> 404
         String valide = """
                 {

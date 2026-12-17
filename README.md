@@ -83,13 +83,19 @@ Le backend utilise **Spring Security (HTTP Basic Authentication)** en mode state
   - `GET /api/auth/me`
 
 ### Comptes de test & Inscription
-| Rôle | Identifiant | Mot de passe | Périmètre |
-| :--- | :--- | :--- | :--- |
-| Producteur (Kébili / Sud) | `producteur` | `khirbladna2026` | Gère uniquement **ses** propres produits |
-| Producteur (Oasis de Gabès) | `oasis_gabes` | `gabes2026` | Gère uniquement **ses** propres produits |
-| Producteur (Artisanat du Sud) | `artisan_sud` | `artisan2026` | Gère uniquement **ses** propres produits |
-| Producteur (Cap Bon & Montagne) | `terroir_nord` | `terroir2026` | Gère uniquement **ses** propres produits |
-| Administrateur | `admin` | `admin2026` | Supervise **toutes** les annonces et la liste des comptes inscrits |
+| Rôle | Identifiant | Mot de passe | Région | Périmètre |
+| :--- | :--- | :--- | :--- | :--- |
+| Producteur | `producteur` | `khirbladna2026` | Gabès | Gère ses produits à Gabès |
+| Producteur | `oasis_kebili` | `kebili2026` | Kébili | Gère ses produits à Kébili |
+| Producteur | `palmeraie_tozeur` | `tozeur2026` | Tozeur | Gère ses produits à Tozeur |
+| Producteur | `artisan_tataouine` | `tataouine2026` | Tataouine | Gère ses produits à Tataouine |
+| Producteur | `poterie_djerba` | `djerba2026` | Médenine | Gère ses produits à Médenine |
+| Producteur | `moulin_gafsa` | `gafsa2026` | Gafsa | Gère ses produits à Gafsa |
+| Producteur | `terroir_nabeul` | `nabeul2026` | Nabeul | Gère ses produits à Nabeul |
+| Producteur | `rucher_zaghouan` | `zaghouan2026` | Zaghouan | Gère ses produits à Zaghouan |
+| Producteur | `huilerie_sfax` | `sfax2026` | Sfax | Gère ses produits à Sfax |
+| Producteur | `tissage_kairouan` | `kairouan2026` | Kairouan | Gère ses produits à Kairouan |
+| Administrateur | `admin` | `admin2026` | Toutes | Supervise toutes les annonces et les comptes |
 
 Un nouveau producteur peut également créer son propre compte directement depuis `/inscription` (ou l'onglet **Créer un compte** sur `/connexion`), qui appelle `POST /api/auth/register`.
 
