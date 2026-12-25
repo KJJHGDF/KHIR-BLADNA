@@ -99,6 +99,8 @@ Le backend utilise **Spring Security (HTTP Basic Authentication)** en mode state
 
 Un nouveau producteur peut également créer son propre compte directement depuis `/inscription` (ou l'onglet **Créer un compte** sur `/connexion`), qui appelle `POST /api/auth/register`.
 
+> Liste détaillée et guide de test complet des 11 comptes disponibles dans [`COMPTES_TEST.md`](COMPTES_TEST.md).
+
 > **Note pédagogique** : ces identifiants de démonstration sont configurés dans `SecurityConfig.java` avec `BCryptPasswordEncoder` pour les tests locaux du module. En production, ils seraient gérés en base de données derrière HTTPS.
 
 ---
